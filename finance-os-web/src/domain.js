@@ -1,7 +1,7 @@
 export const today=()=>new Date().toLocaleDateString('sv-SE');
 export const uid=()=>crypto.randomUUID();
 export function minor(s){s=String(s).trim().replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');if(!/^[+-]?\d+(\.\d{1,4})?$/.test(s))throw Error('Importo non valido (massimo 4 decimali)');let sign=s.startsWith('-')?-1:1;let [a,b='']=s.replace(/^[+-]/,'').split('.');let n=BigInt(a)*10000n+BigInt(b.padEnd(4,'0'));if(n>BigInt(Number.MAX_SAFE_INTEGER))throw Error('Importo troppo grande');return sign*Number(n)}
-export const money=n=>n==null?'N/D':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n/10000);
+export const money=n=>n==null?'N/D':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'}).format(n/10000);
 export const active=(t,date=today())=>t.date<=date&& !['Draft','Cancelled'].includes(t.status);
 export const balance=(s,a,date=today())=>(a.date<=date?a.opening:0)+s.transactions.filter(t=>t.account===a.id&&active(t,date)).reduce((n,t)=>n+t.amount,0);
 export function classify(t){if(t.group||t.kind==='Transfer')return 'transfer';if(t.kind==='Investment')return t.amount<0?'buy':'sell';if(t.kind==='Principal')return 'principal';if(['Fee','Tax','Interest'].includes(t.kind))return t.amount<0?'cost':'refund';if(t.kind==='Income')return t.amount>0?'income':'refund';if(t.kind==='Expense')return t.amount<0?'expense':'refund';return t.amount<0?'expense':'income'}

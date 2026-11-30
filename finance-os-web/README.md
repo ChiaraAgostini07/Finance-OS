@@ -1,22 +1,18 @@
-# Finance OS 0.3.8 · Studio
+# Finance OS 0.3.9 · Vault
 
-Area personale ridisegnata, navigazione mobile per sezione, indice delle pagine e ricerca nel registro movimenti.
+Edizione completa basata su Finance OS 1.1.c. La home apre le demo dedicate di Conti, Obiettivi e Portafoglio. Il registro movimenti include ricerca locale e le pagine lunghe offrono un indice delle sezioni.
 
-# Finance OS 0.3.7 · Entrance
+**Avvio locale** · Estrai la cartella, apri il terminale in `finance-os-web`, esegui `npm start` con Node.js 18 o successivo e visita http://localhost:8080. Per ripetere i test esegui `npm test`.
 
-La home include un video locale controllato dallo scorrimento su desktop. Su schermi più stretti, in modalità movimento ridotto e se il video non è disponibile, viene mostrato il fotogramma statico. La panoramica e la demo usano dati sintetici.
+## Documentazione del progetto di partenza
 
-Per la prova locale, estrai lo ZIP, apri la cartella `finance-os-web`, esegui `npm start` e visita `http://localhost:8080`. Per aggiornare una pubblicazione esistente, sostituisci i file nella stessa directory del sito, includendo tutte le sottocartelle. I profili locali rimangono associati alla stessa origine del browser. Per passare a un’altra origine serve il backup cifrato.
-
-## Archivio delle versioni precedenti
-
-# Finance OS Web — alpha 0.1
+# Finance OS 1.1.c
 
 Adattamento iniziale, local-first, della specifica desktop fornita dall’utente (non inclusa nell’archivio di distribuzione). Interfaccia italiana, responsive, senza dipendenze esterne o server applicativo. Non è una riscrittura completa del programma WPF.
 
 ## Avvio
 
-Con Node.js 18+ eseguire `npm start` dalla cartella e aprire http://localhost:8080. Preferire un browser moderno. Non aprire index.html direttamente da file: i moduli ES e Web Crypto necessitano di un contesto compatibile.
+Con Node.js 18+ eseguire `npm start` dalla cartella e aprire http://localhost:8080. La home pubblica è `index.html`, l'app è `app.html`. Non aprire `app.html` direttamente da file: i moduli ES e Web Crypto necessitano di un contesto compatibile.
 
 ## GitHub
 
@@ -132,3 +128,23 @@ Nuovo importatore locale: separatore automatico o manuale (virgola, punto e virg
 
 ### 0.3.6 — Invest
 Portafoglio riprogettato in sette schede: panoramica, posizioni, operazioni, mercati (watchlist), fiscalità, cambio e albero. I dati precedenti restano compatibili: le posizioni con soli costo e valore non vengono convertite in quantità inventate. Inserire la quantità reale prima di registrare compravendite. Costo medio ponderato gestionale, commissioni di acquisto capitalizzate, plusvalenze realizzate sulle vendite, dividendi netti. Le valutazioni sono manuali in EUR; dopo compravendite il valore noto è proporzionato alla quantità usando l'ultima valutazione disponibile, salvo aggiornamento manuale. La watchlist apre grafici esterni TradingView su richiesta. Non sono disponibili esecuzione di ordini, prezzi live integrati, rendimenti TWR/IRR o fiscalità dichiarativa. Il registro non modifica conti o patrimonio, per prevenire doppi conteggi. I dati ordinari nella vista privata sono in sola lettura. Le operazioni registrate non sono modificabili singolarmente; l'eliminazione della posizione cancella anche il suo storico previa conferma. Fare un backup prima di aggiornare.
+
+
+## 1.1.c — Home "La cassaforte" e marchio nuovo
+
+**Struttura.** `index.html` ora è la home pubblica (nuova, statica, senza moduli ES); l'app vive in `app.html`. Le CTA aprono l'app con `app.html?go=demo`, `?go=nuovo` (crea profilo) o `?go=accedi`; senza parametro l'app mostra direttamente accesso o registrazione. Esci, ← Home e Torna al sito riportano alla home pubblica. La vecchia home interna all'app è stata rimossa (circa 5 KB di codice). Profili, chiave di archiviazione (`fos.profiles`) e formato cifrato sono **invariati**: nessuna migrazione, i dati esistenti si aprono come prima. Stessa origine, quindi stesso archivio del browser.
+
+**Home pubblica** (`index.html`, `landing.css`, `landing.js`): scena vettoriale a scorrimento. Scorrendo, il volante della cassaforte gira, i chiavistelli rientrano, la porta si apre e dentro compaiono Conti, Obiettivi e Portafoglio. Nessun video, nessuna richiesta esterna, stessa CSP restrittiva dell'app (script solo da file locali). Su telefoni, tablet in verticale, telefoni in orizzontale e con movimento ridotto si vede una versione statica composta; il passaggio è dal vivo (rotazione, ridimensionamento, preferenze). Sezioni: problema, come funziona, interazione "Tieni premuto per chiudere", schermate vere della demo, funzioni, cosa fa e cosa non fa, domande, invito finale.
+
+**Marchio.** Nuovo logo "La linea" (un'onda agitata che si calma in una linea, con il punto d'alba) in favicon, icone PWA 192/512, icona maskable e barra laterale dell'app. Sottotitolo del marchio in italiano. Font Bricolage Grotesque, Figtree e IBM Plex Mono inclusi in `assets/fonts` (licenza SIL OFL 1.1), nessun servizio esterno.
+
+**App.**
+- Importi sempre con separatore delle migliaia (prima "2350,00 €" accanto a "24.730,00 €").
+- Piè di pagina con la versione 1.1.c.
+- Manifest: nome Finance OS, `start_url` su `app.html` (stesso `id`, quindi l'app installata resta la stessa), icona maskable.
+- Service worker: cache `finance-os-studio-110c`, include home, font e `app.html`; senza rete la navigazione ripiega su `app.html`. Ancora nessun dato finanziario in cache.
+- Server locale: tipi MIME per woff2, webp, jpg.
+
+**Pubblicazione.** Sostituire tutti i file nella stessa cartella e allo stesso URL. Prima di pubblicare su un dominio definitivo, aggiornare `og:image` e `og:url` in `index.html` (commento `DEPLOY STEP`) con indirizzi assoluti. Fare un backup cifrato prima di aggiornare, come sempre.
+
+Verifiche: vedi `VERIFICHE-110c.md`.

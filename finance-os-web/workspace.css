@@ -21,7 +21,7 @@
 }
 .layout .app-header::before {
   content:"";position:absolute;z-index:-1;inset:0 0 0 40%;
-  background:linear-gradient(90deg,var(--ink),transparent 54%), url('assets/entrance.webp') 74% 50% / cover;opacity:.85;
+  background:linear-gradient(90deg,var(--ink),transparent 54%), url('assets/vault.webp') 74% 50% / cover;opacity:.85;
 }
 .layout[data-motif=orbit] .app-header::before {background:repeating-radial-gradient(ellipse at 100% 100%,transparent 0 19px,#e3c6ec45 20px,transparent 22px),radial-gradient(at 100% 90%,#825077,transparent 70%)}
 .layout[data-motif=markets] .app-header::before {background:repeating-linear-gradient(125deg,transparent 0 19px,#abd5f340 20px,transparent 22px),linear-gradient(128deg,transparent 32%,#326580 75%,#183546)}
@@ -36,7 +36,7 @@
 .workspace-index select {width:auto;max-width:65%;padding:6px 10px}
 .layout main .panel {background:var(--panel);border:1px solid color-mix(in srgb,var(--line) 80%,var(--tint));border-radius:17px;box-shadow:0 6px 23px #0d221509}
 .layout main .panel h2 {font-size:clamp(18px,1.6vw,25px);letter-spacing:-.035em;color:var(--text)}
-.layout .grid .panel.hero,.layout .grid .report-cover,.layout .grid .wrapped-cover {background:linear-gradient(90deg,#092721 18%,#102f29ed 57%,#102f2940),url('assets/entrance.webp') 75% 50% / cover;color:#edf7ef}
+.layout .grid .panel.hero,.layout .grid .report-cover,.layout .grid .wrapped-cover {background:linear-gradient(90deg,#092721 18%,#102f29ed 57%,#102f2940),url('assets/vault.webp') 75% 50% / cover;color:#edf7ef}
 .layout .grid .hero strong {font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
 .layout main .metric {border-top:3px solid var(--tint);background:linear-gradient(160deg,var(--panel) 62%,color-mix(in srgb,var(--panel) 87%,var(--tint)))}
 .layout .metric strong,.layout .wealth-number,.layout .inv-kpi strong,.layout .bank-balance {font-variant-numeric:tabular-nums;letter-spacing:-.045em}
@@ -76,3 +76,30 @@
 .layout .calendar-grid button {border-radius:0}
 .layout .inv-overview {border-radius:18px;overflow:hidden}
 .layout .report-cover h2,.layout .wrapped-cover h2 {color:inherit}
+@font-face{font-family:Figtree;src:url('assets/fonts/figtree.woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Bricolage;src:url('assets/fonts/bricolage.woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url('assets/fonts/plex-mono-500.woff2');font-weight:500;font-display:swap}
+.layout,.auth-shell,dialog{font-family:Figtree,system-ui,sans-serif}
+.layout main .app-header h1,.layout .grid .hero strong,.auth-shell .login h1,.layout main h2{font-family:Bricolage,Figtree,sans-serif;letter-spacing:-.052em;font-weight:580}
+.layout .eyebrow,.layout .nav-label,.layout .inv-kicker,.layout .wealth-kicker{font-family:'Plex Mono',monospace}
+.layout > aside {background:#0b272b}
+.layout main .app-header {padding:clamp(20px,2.7vw,38px);gap:14px;background:#102e32}
+.layout .app-header::before{inset:0 0 0 35%;background:linear-gradient(90deg,#102e32,transparent 75%),url('assets/vault.webp') 76% 48% / cover}
+.layout[data-motif=orbit]{--ink:#322e2b;--glow:#f3c7a6;--tint:#c09778}
+.layout[data-motif=orbit] .app-header::before{background:repeating-radial-gradient(circle at 82% 40%,transparent 0 14px,#e8b4874a 15px,transparent 17px),linear-gradient(105deg,#102e32,#715244)}
+.layout main .grid .hero{background:repeating-radial-gradient(ellipse at 115% 160%,transparent 0 18px,#d3eae319 19px,transparent 20px),linear-gradient(118deg,#0a3336,#276269)}
+.layout .header-controls {width:fit-content}
+.layout .bank-card {box-shadow:0 15px 26px -19px #081a1dd9}
+.layout .project-card,.layout .goal-card,.layout .inv-value,.layout .wealth-panel,.layout .pro-trend {position:relative;overflow:clip}
+.layout .project-card-top,.layout .inv-section-title,.layout .pro-head {border-bottom:1px solid var(--line);padding-bottom:12px}
+.layout .goal-history-row,.layout .subscription-row,.layout .inv-asset {padding-block:10px}
+.layout .metric-foot,.layout .metric-top {font-size:12px}
+.layout .inv-tabs,.layout .project-tabs {background:var(--surface);padding:7px;border:1px solid var(--line)}
+.layout main .grid .panel.metric {background:linear-gradient(135deg,var(--panel) 45%,color-mix(in srgb,var(--tint) 15%,var(--panel)));border-top-width:2px}
+.layout .table td:has(.positive),.layout .table td:has(.negative){font-variant-numeric:tabular-nums}
+.auth-shell .auth-visual {background:linear-gradient(100deg,#092c2ef0,#0b292989),url('assets/vault.webp') 72% 50% / cover}
+.auth-shell .visual-copy h2 {font-family:Bricolage,Figtree,sans-serif}
+.vault-shortcuts{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.layout .vault-shortcuts button{background:var(--panel);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;gap:8px;border-radius:999px;padding:9px 15px}
+.vault-shortcuts svg{width:15px;height:15px}
+@media(max-width:760px){.layout .header-controls{width:100%}.layout .workspace-picker{max-width:100%}.layout .vault-shortcuts{gap:5px}.layout .vault-shortcuts button{font-size:12px}}
