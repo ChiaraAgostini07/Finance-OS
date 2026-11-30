@@ -1,4 +1,4 @@
-# Finance OS 0.3.9 · Vault
+# Finance OS 0.4.0 · Vault
 
 Edizione completa basata su Finance OS 1.1.c. La home apre le demo dedicate di Conti, Obiettivi e Portafoglio. Il registro movimenti include ricerca locale e le pagine lunghe offrono un indice delle sezioni.
 

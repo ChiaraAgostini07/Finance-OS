@@ -1,7 +1,6 @@
 /* Finance OS 1.1.c · home pubblica. Nessuna dipendenza, nessuna richiesta esterna. */
 (() => {
   'use strict';
-  const NS = 'http://www.w3.org/2000/svg';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -10,29 +9,15 @@
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
   function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 
-  const stage = $('#stage'), hero = $('.hero'), vault = $('#vault');
+  const stage = $('#stage'), hero = $('.hero');
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
-
-  /* ---------- costruzione SVG: chiavistelli, tacche, polvere ---------- */
-  function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; }
-  const bolts = $('#bolts'), frameBolts = $('#frameBolts'), ticks = $('#ticks'), motes = $('#motes');
-  for (let i = 0; i < 10; i++) {
-    const a = i * 36 + 18;
-    const b = el('rect', { x: 1060 + 262, y: 439, width: 72, height: 22, rx: 8, class: 'bolt' }, bolts);
-    b.style.setProperty('--a', a + 'deg');
-    const rad = a * Math.PI / 180;
-    el('circle', { cx: 1060 + Math.cos(rad) * 332, cy: 450 + Math.sin(rad) * 332, r: 6 }, frameBolts);
-  }
-  for (let i = 0; i < 60; i++) {
-    const a = i * 6 * Math.PI / 180, major = i % 5 === 0, r1 = major ? 140 : 148, r2 = 160;
-    el('path', { d: `M${1060 + Math.cos(a) * r1} ${450 + Math.sin(a) * r1}L${1060 + Math.cos(a) * r2} ${450 + Math.sin(a) * r2}`, class: major ? 'major' : '' }, ticks);
-  }
-  const mr = rng(7);
-  for (let i = 0; i < 26; i++) {
-    const c = el('circle', { cx: (700 + mr() * 760).toFixed(1), cy: (120 + mr() * 660).toFixed(1), r: (1 + mr() * 2.2).toFixed(2), opacity: (.12 + mr() * .3).toFixed(2) }, motes);
-    c.style.animationDelay = (-mr() * 14).toFixed(2) + 's';
-    c.style.animationDuration = (10 + mr() * 10).toFixed(1) + 's';
-  }
+  const toggle = $('.vault-toggle');
+  let layersReady = false;
+  Promise.all($$('.vault-frame img').map(img => img.decode())).then(() => {
+    layersReady = true;
+    stage.classList.add('layers-ready');
+    toggle.hidden = !stage.classList.contains('static-vault');
+  }).catch(() => { /* The original photograph remains visible. */ });
 
   /* ---------- testo diviso in parole e lettere ---------- */
   function split(node, seed, spread) {
@@ -75,13 +60,7 @@
   }
   function applyScene(p) {
     setVar('--wheel', easeOut(seg(p, .16, .36)));
-    setVar('--bolt', smooth(p, .24, .40));
-    setVar('--open', smooth(p, .40, .60));
-    setVar('--rays', smooth(p, .44, .68));
-    setVar('--push', smooth(p, .58, .84));
-    setVar('--sh1', smooth(p, .60, .70));
-    setVar('--sh2', smooth(p, .64, .74));
-    setVar('--sh3', smooth(p, .68, .78));
+    setVar('--open', smooth(p, .32, .82));
   }
 
   let loadK = 0, loadStart = 0;
@@ -136,10 +115,9 @@
     '(prefers-reduced-motion: reduce)'
   ];
   const MQLS = GATES.map(q => matchMedia(q));
-  const FULL_VB = '0 0 1600 900', STATIC_VB = '680 70 760 760';
   function enableScrub() {
     if (scrubOn) return; scrubOn = true;
-    vault.setAttribute('viewBox', FULL_VB);
+    stage.classList.remove('static-vault','manually-open'); toggle.hidden = true;
     for (const k in sceneCache) delete sceneCache[k];
     bands.forEach(b => { b.op = -1; b.k = -1; });
     loadStart = performance.now(); loadK = 0;
@@ -148,14 +126,19 @@
     onScroll(); kick();
   }
   function disableScrub() {
-    if (!scrubOn && vault.getAttribute('viewBox') === STATIC_VB) return;
+    if (!scrubOn && stage.classList.contains('static-vault')) return;
     scrubOn = false;
     removeEventListener('scroll', onScroll);
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    vault.setAttribute('viewBox', STATIC_VB);
+    stage.classList.add('static-vault'); toggle.hidden = !layersReady;
     for (const k in sceneCache) delete sceneCache[k];
-    applyScene(1); setVar('--push', .55);
+    applyScene(0); toggle.setAttribute('aria-pressed','false'); toggle.textContent='Apri la cassaforte';
   }
+  toggle.addEventListener('click', () => {
+    const open = stage.classList.toggle('manually-open');
+    toggle.setAttribute('aria-pressed', String(open));
+    toggle.textContent = open ? 'Chiudi la cassaforte' : 'Apri la cassaforte';
+  });
   function applyHeroMode() { MQLS.some(m => m.matches) ? disableScrub() : enableScrub(); }
   MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
   applyHeroMode();

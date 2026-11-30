@@ -40,3 +40,15 @@ test('gli importi usano sempre il separatore delle migliaia', () => {
   assert.equal(money(23500000), '2.350,00 €');
   assert.equal(money(4000), '0,40 €');
 });
+
+test('la porta fotografica resta nella stessa scena durante tutta l’apertura', () => {
+  const html = read('index.html');
+  const film = html.slice(html.indexOf('class="vault-film"'), html.indexOf('class="scrim"'));
+  assert.match(film, /class="moving-leaf"[\s\S]*class="leaf-metal"[\s\S]*class="handwheel"/);
+  for (const part of ['chamber', 'leaf', 'wheel', 'hinges']) {
+    const file = 'assets/vault-' + part + '.webp';
+    assert.ok(film.includes(file));
+    assert.ok(read('sw.js').includes(file));
+  }
+  assert.ok(!film.includes('<svg'));
+});
