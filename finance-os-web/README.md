@@ -1,3 +1,11 @@
+# Finance OS 0.3.7 · Entrance
+
+La home include un video locale controllato dallo scorrimento su desktop. Su schermi più stretti, in modalità movimento ridotto e se il video non è disponibile, viene mostrato il fotogramma statico. La panoramica e la demo usano dati sintetici.
+
+Per la prova locale, estrai lo ZIP, apri la cartella `finance-os-web`, esegui `npm start` e visita `http://localhost:8080`. Per aggiornare una pubblicazione esistente, sostituisci i file nella stessa directory del sito, includendo tutte le sottocartelle. I profili locali rimangono associati alla stessa origine del browser. Per passare a un’altra origine serve il backup cifrato.
+
+## Archivio delle versioni precedenti
+
 # Finance OS Web — alpha 0.1
 
 Adattamento iniziale, local-first, della specifica desktop fornita dall’utente (non inclusa nell’archivio di distribuzione). Interfaccia italiana, responsive, senza dipendenze esterne o server applicativo. Non è una riscrittura completa del programma WPF.
