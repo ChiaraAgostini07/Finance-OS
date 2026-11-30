@@ -1,3 +1,7 @@
+# Finance OS 0.3.8 · Studio
+
+Area personale ridisegnata, navigazione mobile per sezione, indice delle pagine e ricerca nel registro movimenti.
+
 # Finance OS 0.3.7 · Entrance
 
 La home include un video locale controllato dallo scorrimento su desktop. Su schermi più stretti, in modalità movimento ridotto e se il video non è disponibile, viene mostrato il fotogramma statico. La panoramica e la demo usano dati sintetici.

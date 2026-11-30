@@ -1,0 +1,78 @@
+/* Shared frame and four visual families for the financial workspace. */
+.layout { --ink:#0a2726; --glow:#9de0c3; --tint:#8fbc9d; --surface:color-mix(in srgb,var(--bg) 94%,var(--tint)); background:var(--surface); }
+.layout[data-motif=orbit] { --ink:#302339; --glow:#e3c6ec; --tint:#c29cb9; }
+.layout[data-motif=markets] { --ink:#122a43; --glow:#abdbf5; --tint:#88b6cc; }
+.layout[data-motif=studio] { --ink:#393024; --glow:#ecd39c; --tint:#c2aa79; }
+.layout > aside { background:#101e1c; color:#f5faf2; border:0; padding-inline:14px; }
+.layout aside .brand-mark,.layout aside .brand-mark strong,.layout aside .profile-chip b {color:#f2f7ee}
+.layout aside .brand-mark small,.layout aside .nav-label,.layout aside .profile-chip small {color:#a7bcb3}
+.layout aside nav button { background:transparent; color:#d7e4dc; border:1px solid transparent; border-radius:9px; }
+.layout aside nav button:hover {background:#243b34;color:white}
+.layout aside nav button.on {background:#cde6cb;color:#17342d;border-color:#cde6cb;box-shadow:none}
+.layout aside nav button.on .nav-icon {color:#17342d}
+.layout aside .aside-bottom {background:#172b26;border:1px solid #384a42;border-radius:14px;padding:11px}
+.layout aside .profile-chip {background:transparent}
+.layout .workspace-picker {display:none}
+.layout main {min-width:0}
+.layout main .app-header {
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr;gap:20px;
+  padding:clamp(22px,3.4vw,48px);border:0;border-radius:22px;color:#fff;
+  background:var(--ink);box-shadow:0 14px 34px #12252115;
+}
+.layout .app-header::before {
+  content:"";position:absolute;z-index:-1;inset:0 0 0 40%;
+  background:linear-gradient(90deg,var(--ink),transparent 54%), url('assets/entrance.webp') 74% 50% / cover;opacity:.85;
+}
+.layout[data-motif=orbit] .app-header::before {background:repeating-radial-gradient(ellipse at 100% 100%,transparent 0 19px,#e3c6ec45 20px,transparent 22px),radial-gradient(at 100% 90%,#825077,transparent 70%)}
+.layout[data-motif=markets] .app-header::before {background:repeating-linear-gradient(125deg,transparent 0 19px,#abd5f340 20px,transparent 22px),linear-gradient(128deg,transparent 32%,#326580 75%,#183546)}
+.layout[data-motif=studio] .app-header::before {background:repeating-radial-gradient(ellipse at 80% -45%,transparent 0 15px,#edce9150 16px,transparent 18px),linear-gradient(120deg,transparent,#705e42)}
+.layout main .app-header h1 {font:400 clamp(39px,5vw,76px)/1.02 Georgia,serif;letter-spacing:-.055em;color:#fff;margin:10px 0}
+.layout .app-header .eyebrow,.layout .app-header .muted,.layout .app-header label {color:#ecf2ed}
+.layout .app-header .muted {max-width:56ch}
+.layout .header-controls {justify-content:flex-start;background:#071411c9;border:1px solid #ffffff32;padding:10px;border-radius:12px;max-width:100%;gap:7px;flex-wrap:wrap}
+.layout .header-controls button.secondary,.layout .header-controls input {background:#253531;border:1px solid #60716b;color:white}
+.layout .header-controls button:not(.secondary) {background:var(--glow);color:#122822}
+.layout .workspace-index:not([hidden]) {display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--muted);font-size:12px;margin:13px 0}
+.workspace-index select {width:auto;max-width:65%;padding:6px 10px}
+.layout main .panel {background:var(--panel);border:1px solid color-mix(in srgb,var(--line) 80%,var(--tint));border-radius:17px;box-shadow:0 6px 23px #0d221509}
+.layout main .panel h2 {font-size:clamp(18px,1.6vw,25px);letter-spacing:-.035em;color:var(--text)}
+.layout .grid .panel.hero,.layout .grid .report-cover,.layout .grid .wrapped-cover {background:linear-gradient(90deg,#092721 18%,#102f29ed 57%,#102f2940),url('assets/entrance.webp') 75% 50% / cover;color:#edf7ef}
+.layout .grid .hero strong {font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.layout main .metric {border-top:3px solid var(--tint);background:linear-gradient(160deg,var(--panel) 62%,color-mix(in srgb,var(--panel) 87%,var(--tint)))}
+.layout .metric strong,.layout .wealth-number,.layout .inv-kpi strong,.layout .bank-balance {font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.layout .form,.layout .inv-form {background:color-mix(in srgb,var(--panel) 74%,var(--surface));border-radius:12px;padding:14px}
+.layout .table {border:1px solid var(--line);border-radius:11px;overflow:auto}
+.layout table th {background:var(--soft);color:var(--text);font-size:11px;letter-spacing:.055em}
+.layout tbody tr:nth-child(even) {background:color-mix(in srgb,var(--soft) 30%,var(--panel))}
+.layout .inv-tabs,.layout .project-tabs,.layout .range-tabs {padding:5px;background:var(--soft);border-radius:13px}
+.layout .goal-card,.layout .wealth-panel,.layout .project-intro {border-inline-start:4px solid var(--tint)}
+.layout .inv-symbol,.layout .project-icon {border-radius:12px}
+.layout .panel:focus-within {border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.auth-shell .login h1 {font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.auth-shell .login {border-top:3px solid #98ba9c;padding-top:24px}
+@media(max-width:760px){
+ .layout > aside {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;gap:8px}
+ .layout aside nav,.layout aside > .nav-label {display:none}
+ .layout .workspace-picker {display:flex;align-items:center;gap:7px;color:white;font-size:11px}
+ .layout .workspace-picker select {width:auto;max-width:150px;background:#263b35;color:white;border-color:#627b71}
+ .layout aside .aside-bottom {display:flex;align-items:center;gap:8px;margin:0;padding:4px 8px}
+ .layout aside .profile-chip {padding:0}
+ .layout main .app-header {padding:20px 15px;gap:12px}
+ .layout .header-controls {padding:7px}
+ .layout .workspace-index:not([hidden]) {justify-content:space-between}
+}
+@media(prefers-reduced-motion:no-preference){.layout .app-header::before {animation:workspace-reveal .42s ease-out both}@keyframes workspace-reveal{from{opacity:.45;transform:translateX(10px)}to{opacity:.85;transform:none}}}
+@media print{.layout .workspace-index,.workspace-picker{display:none!important}.layout main .app-header{background:white;color:black;box-shadow:none}.layout main .app-header h1,.layout main .app-header .muted{color:black}}
+#app .layout > aside nav button:not(.on),#app .layout > aside nav button:not(.on) .nav-icon {color:#dceae2!important}
+#app .layout > aside nav button.on,#app .layout > aside nav button.on .nav-icon {color:#18392d!important}
+.layout .header-controls kbd {color:#c8d9cf;background:#384c43}
+.layout .ledger-search {display:grid;gap:5px;max-width:480px;margin:12px 0}
+.layout .ledger-count:not(:empty) {margin:8px 0}
+.layout .table tr[hidden] {display:none}
+.layout main .grid .hero {background:radial-gradient(ellipse at 95% -40%,#456e59,transparent 55%),linear-gradient(115deg,#092820,#1c483c)}
+.layout .bank-item {background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:19px}
+.layout .goal-track,.layout .bar {overflow:hidden}
+.layout .calendar-grid {background:var(--line);gap:1px;padding:1px;border-radius:12px;overflow:hidden}
+.layout .calendar-grid button {border-radius:0}
+.layout .inv-overview {border-radius:18px;overflow:hidden}
+.layout .report-cover h2,.layout .wrapped-cover h2 {color:inherit}
