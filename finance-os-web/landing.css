@@ -325,22 +325,15 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .band .split{word-spacing:.1em;letter-spacing:-.04em}
 
 
-/* One photographic assembly. Coordinates match the original 1536 × 1024 exposure. */
-.vault-film{position:absolute;inset:0;overflow:hidden;container-type:size;background:#092427 url('assets/vault.webp') 63% center/cover no-repeat;pointer-events:none}
-.vault-frame{position:absolute;left:63%;top:50%;width:max(100cqw,150cqh);aspect-ratio:3/2;transform:translate(-63%,-50%);visibility:hidden;perspective:220cqw;perspective-origin:51% 49%}
-.layers-ready .vault-frame{visibility:visible}
-.vault-frame img{position:absolute;display:block;height:auto;max-width:none;pointer-events:none}
-.vault-frame .chamber{inset:0;width:100%}
-.moving-leaf{position:absolute;inset:0;transform-origin:51% 48%;transform:rotateY(calc(var(--open,0) * -84deg));will-change:transform}
-.leaf-metal{inset:0;width:130.208333%;filter:brightness(calc(1 - .29 * var(--open,0))) drop-shadow(3px 0 1px #4a3930)}
-.handwheel{left:68.48958%;top:19.72656%;width:38.54167%;transform:rotate(calc(var(--wheel,0) * -60deg));filter:brightness(calc(1 - .29 * var(--open,0)))}
-.hinge-pins{left:47.46094%;top:10.74219%;width:7.22656%}
-.static-vault .vault-film{position:relative;inset:auto;width:100%;height:clamp(215px,42svh,430px);background-position:90% center}
-.static-vault .vault-frame{left:90%;transform:translate(-90%,-50%);width:max(100cqw,150cqh);perspective:350cqw}
+
+/* The door, hinges and handwheel are separate meshes in the rendered scene. */
+.vault-film{position:absolute;inset:0;overflow:hidden;background:#15282b;pointer-events:none}
+.vault-film img,.vault-film video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:64% center}
+.vault-model{opacity:0}
+.film-ready .vault-model{opacity:1}
+.static-vault .vault-film{position:relative;inset:auto;width:100%;height:clamp(215px,42svh,430px)}
+.static-vault .vault-film img,.static-vault .vault-film video{object-position:94% 50%}
 .static-vault .static-copy{padding-top:20px;background:#082327}
 .vault-toggle[hidden]{display:none}
 .vault-toggle{margin-bottom:18px;cursor:pointer}
-.static-vault .moving-leaf,.static-vault .handwheel{transition:transform 1.35s cubic-bezier(.45,.02,.23,1)}
-.static-vault.manually-open .moving-leaf{transform:rotateY(-84deg);transition-delay:.2s}
-.static-vault.manually-open .handwheel{transform:rotate(-60deg)}
-@media(prefers-reduced-motion:reduce){.static-vault .moving-leaf,.static-vault .handwheel{transition:none}}
+.band .split{word-spacing:.1em;letter-spacing:-.04em}

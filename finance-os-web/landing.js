@@ -12,13 +12,42 @@
   const stage = $('#stage'), hero = $('.hero');
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = $('.vault-toggle');
-  let layersReady = false;
-  Promise.all($$('.vault-frame img').map(img => img.decode())).then(() => {
-    layersReady = true;
-    stage.classList.add('layers-ready');
-    toggle.hidden = !stage.classList.contains('static-vault');
-  }).catch(() => { /* The original photograph remains visible. */ });
-
+  const model = $('.vault-model');
+  const poster = $('.vault-poster');
+  const lastFrame = 80;
+  const fps = 25;
+  let desiredFrame = 0;
+  let filmReady = false;
+  let manualFrame = 0;
+  function presentFrame() {
+    if (!filmReady || model.seeking) return;
+    const time = (desiredFrame + .25) / fps;
+    if (Math.abs(model.currentTime - time) >= .48 / fps) model.currentTime = time;
+  }
+  function showFrame(frame) {
+    desiredFrame = Math.round(clamp(frame, 0, lastFrame));
+    presentFrame();
+    if (!filmReady) {
+      const image = desiredFrame > lastFrame / 2 ? 'assets/studio-open.webp' : 'assets/studio-closed.webp';
+      if (poster.getAttribute('src') !== image) poster.src = image;
+    }
+  }
+  model.addEventListener('loadeddata', () => {
+    filmReady = true;
+    presentFrame();
+    stage.classList.add('film-ready');
+  });
+  model.addEventListener('seeked', presentFrame);
+  model.addEventListener('error', () => {
+    filmReady = false;
+    stage.classList.remove('film-ready');
+    showFrame(desiredFrame);
+  });
+  // A local Blob also supports backward seeks when the app is served offline.
+  fetch('assets/vault-studio.mp4').then(response => {
+    if (!response.ok) throw Error('Video non disponibile');
+    return response.blob();
+  }).then(blob => { model.src = URL.createObjectURL(blob); }).catch(() => {});
   /* ---------- testo diviso in parole e lettere ---------- */
   function split(node, seed, spread) {
     const text = node.textContent.trim();
@@ -52,16 +81,7 @@
   const lastBand = bands.length - 1;
 
   /* ---------- stato della scena, scritto solo se cambia ---------- */
-  const sceneCache = {};
-  function setVar(name, v) {
-    const r = Math.round(v * 1000) / 1000;
-    if (sceneCache[name] === r) return;
-    sceneCache[name] = r; stage.style.setProperty(name, r);
-  }
-  function applyScene(p) {
-    setVar('--wheel', easeOut(seg(p, .16, .36)));
-    setVar('--open', smooth(p, .32, .82));
-  }
+  function applyScene(p) { showFrame(lastFrame * seg(p, .12, .83)); }
 
   let loadK = 0, loadStart = 0;
   function updateCaptions(p) {
@@ -118,7 +138,7 @@
   function enableScrub() {
     if (scrubOn) return; scrubOn = true;
     stage.classList.remove('static-vault','manually-open'); toggle.hidden = true;
-    for (const k in sceneCache) delete sceneCache[k];
+    cancelAnimationFrame(manualFrame);
     bands.forEach(b => { b.op = -1; b.k = -1; });
     loadStart = performance.now(); loadK = 0;
     addEventListener('scroll', onScroll, { passive: true });
@@ -130,14 +150,25 @@
     scrubOn = false;
     removeEventListener('scroll', onScroll);
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    stage.classList.add('static-vault'); toggle.hidden = !layersReady;
-    for (const k in sceneCache) delete sceneCache[k];
+    stage.classList.add('static-vault'); toggle.hidden = false;
+    cancelAnimationFrame(manualFrame);
     applyScene(0); toggle.setAttribute('aria-pressed','false'); toggle.textContent='Apri la cassaforte';
   }
   toggle.addEventListener('click', () => {
     const open = stage.classList.toggle('manually-open');
     toggle.setAttribute('aria-pressed', String(open));
     toggle.textContent = open ? 'Chiudi la cassaforte' : 'Apri la cassaforte';
+    cancelAnimationFrame(manualFrame);
+    const end = open ? lastFrame : 0;
+    const start = desiredFrame;
+    if (reduceMQ.matches || !filmReady || start === end) { showFrame(end); return; }
+    const begin = performance.now();
+    function advance(now) {
+      const fraction = Math.min(1, (now - begin) / (32 * Math.abs(end - start)));
+      showFrame(start + (end - start) * fraction);
+      if (fraction < 1) manualFrame = requestAnimationFrame(advance);
+    }
+    manualFrame = requestAnimationFrame(advance);
   });
   function applyHeroMode() { MQLS.some(m => m.matches) ? disableScrub() : enableScrub(); }
   MQLS.forEach(m => m.addEventListener('change', applyHeroMode));

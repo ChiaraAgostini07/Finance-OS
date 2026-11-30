@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Finance OS | Ogni euro, al suo posto</title>
 <meta name="description" content="Conti, spese, obiettivi e investimenti cifrati sul tuo dispositivo. Niente password della banca, niente cloud, niente abbonamento. Prova la demo in un clic.">
@@ -19,8 +19,8 @@
 <meta property="og:url" content="./">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="landing.css?v=3">
-<script src="landing.js?v=3" defer></script>
+<link rel="stylesheet" href="landing.css?v=4">
+<script src="landing.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -47,14 +47,8 @@
 <section class="hero" id="top" aria-label="Introduzione">
   <div class="stage" id="stage">
     <div class="vault-film" aria-hidden="true">
-      <div class="vault-frame">
-        <img class="chamber" src="assets/vault-chamber.webp" alt="" fetchpriority="high">
-        <div class="moving-leaf">
-          <img class="leaf-metal" src="assets/vault-leaf.webp" alt="">
-          <img class="handwheel" src="assets/vault-wheel.webp" alt="">
-        </div>
-        <img class="hinge-pins" src="assets/vault-hinges.webp" alt="">
-      </div>
+      <img class="vault-poster" src="assets/studio-closed.webp" alt="" fetchpriority="high">
+      <video class="vault-model" muted playsinline preload="none" disablepictureinpicture></video>
     </div>
     <div class="scrim" aria-hidden="true"></div>
 
@@ -243,7 +237,7 @@
 
 <footer class="foot">
   <div class="wrap foot-inner">
-    <span class="brand-name">Finance<b>OS</b> <span class="mono ver">0.4.0</span></span>
+    <span class="brand-name">Finance<b>OS</b> <span class="mono ver">0.4.1</span></span>
     <p>Progetto personale. Non è una banca, un intermediario o un consulente finanziario.</p>
     <a href="#top">Torna su</a>
   </div>
