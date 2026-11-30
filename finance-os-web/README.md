@@ -1,10 +1,31 @@
-# Finance OS 0.4.1 · Vault
+# Finance OS 1.3
 
-Edizione completa basata su Finance OS 1.1.c. La home apre le demo dedicate di Conti, Obiettivi e Portafoglio. Il registro movimenti include ricerca locale e le pagine lunghe offrono un indice delle sezioni.
+Revisione dell'interfaccia pubblica e dell'applicazione 1.2. Non cambia il formato dei profili.
 
-**Avvio locale** · Estrai la cartella, apri il terminale in `finance-os-web`, esegui `npm start` con Node.js 18 o successivo e visita http://localhost:8080. Per ripetere i test esegui `npm test`.
+## Avvio rapido
 
-## Documentazione del progetto di partenza
+1. Estrai `finance-os-web.zip`.
+2. Apri un terminale nella cartella `finance-os-web`, contenente `index.html` e `package.json`.
+3. Con Node.js 18 o superiore, esegui `npm start` e apri `http://127.0.0.1:8080`. Non aprire l'app direttamente tramite file://.
+4. Seleziona Esplora la demo per provare le funzioni senza modificare i dati personali.
+
+Nessun npm install richiesto. Per GitHub Pages, carica **il contenuto** della cartella `finance-os-web` nella radice della repository. Usa HTTPS. Prima di aggiornare il sito salva un backup cifrato. Il profilo si conserva sulla stessa origine (schema, host, porta); cambiando origine è necessario ripristinare un backup.
+
+## Novità 1.3
+
+- Home nuova, orientata al prodotto e alle funzionalità effettive; anteprime interattive della demo, FAQ e menu responsive.
+- Nuova direzione grafica blu notte/petrolio, superfici neutre e tipografia locale comune tra sito, login e app.
+- Navigazione mobile a scomparsa, controlli e tabelle coerenti, pannelli di riepilogo.
+- Riserva di emergenza rappresentata con importi e progresso, senza animazioni decorative.
+- Cache offline aggiornata. La libreria degli strumenti e le altre funzioni finanziarie sono preservate.
+
+## Verifiche e limiti
+
+Esegui `npm test` per ripetere i test automatici. Il dettaglio delle verifiche di questa revisione è in `VERIFICHE-130.md`. L'app è local-first, non una banca o un broker; quotazioni manuali, nessun ordine di trading, nessuna consulenza finanziaria. Il servizio di cambio richiede internet.
+
+## Documentazione storica 1.1.c
+
+Le informazioni seguenti documentano il progetto di partenza; i riferimenti alla versione 1.1.c sono storici.
 
 # Finance OS 1.1.c
 

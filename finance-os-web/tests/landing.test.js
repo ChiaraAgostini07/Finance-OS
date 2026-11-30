@@ -5,14 +5,7 @@ import { money } from '../src/domain.js';
 
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 
-test('le cinque condizioni del hero statico coincidono fra CSS e JS', () => {
-  const js = read('landing.js'), css = read('landing.css');
-  const block = js.match(/const GATES = \[([\s\S]*?)\];/)[1];
-  const gates = [...block.matchAll(/'([^']+)'/g)].map(m => m[1]);
-  assert.equal(gates.length, 5);
-  const media = css.match(/@media ([^{]+)\{\s*\.hero\{height:auto\}/)[1];
-  assert.deepEqual(media.split(',').map(s => s.trim()), gates);
-});
+test('home: menu responsive, anteprime accessibili e movimento ridotto',()=>{const js=read('landing.js'),html=read('index.html'),css=read('landing.css');assert.ok(html.includes('aria-controls="site-links"'));assert.ok(html.includes('data-preview="portfolio"'));assert.ok(js.includes('aria-pressed'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!html.includes('vault-player'));});
 
 test('le CTA della home portano alle tre entrate dell\'app', () => {
   const html = read('index.html');
@@ -39,12 +32,4 @@ test('il service worker mette in cache solo file esistenti', () => {
 test('gli importi usano sempre il separatore delle migliaia', () => {
   assert.equal(money(23500000), '2.350,00 €');
   assert.equal(money(4000), '0,40 €');
-});
-
-test('il filmato del modello è configurato per 81 fotogrammi e include le due pose offline', () => {
-  const html = read('index.html');
-  assert.match(html, /class="vault-model" muted playsinline/);
-  const sw = read('sw.js');
-  for (const asset of ['vault-studio.mp4', 'studio-open.webp', 'studio-closed.webp']) assert.ok(sw.includes(asset));
-  assert.match(read('landing.js'), /const lastFrame = 80;/);
 });
